@@ -1,5 +1,5 @@
 #!/bin/sh
-# Menjalankan semua test secara paralel (4 proses).
+# Runs every test in parallel (4 processes).
 cd "$(dirname "$0")/.." || exit 1
-grep -o 'def test_[a-z_]*' tests/test_petakode.py | sed 's/def /tests.test_petakode.PetakodeTest./' |
+grep -o 'def test_[a-z_]*' tests/test_featwise.py | sed 's/def /tests.test_featwise.FeatwiseTest./' |
   xargs -P 4 -n 5 "${PYTHON:-python3}" -m unittest
