@@ -174,6 +174,41 @@ class PetakodeTest(unittest.TestCase):
         _, output = self.run_tool('find', 'views/presensi/form/pulang.blade.php')
         self.assertIn('Modul utama: docs/ai/modules/PRESENSI.md', output)
 
+    def map_shared_code(self):
+        self.map_project()
+        self.write('app/FilterBersama.php', '<?php // filter absen')
+        self.write('docs/ai/ARSITEKTUR.md', '# Arsitektur\n\n## Cakupan file\n\n- `app/FilterBersama.php`\n')
+
+    def test_find_shared_file_points_to_its_page_without_guessing_a_module(self):
+        self.map_shared_code()
+        _, output = self.run_tool('find', 'app/FilterBersama.php')
+        self.assertIn('docs/ai/ARSITEKTUR.md', output)
+        self.assertNotIn('Modul utama', output)
+
+    def test_find_shared_file_lists_modules_that_mention_it(self):
+        self.map_shared_code()
+        self.write('docs/ai/modules/JADWAL.md', JADWAL + '\nDaftar disaring `FilterBersama`.\n')
+        _, output = self.run_tool('find', 'app/FilterBersama.php')
+        self.assertIn('Modul yang menyebutnya: docs/ai/modules/JADWAL.md', output)
+
+    def test_find_shared_file_with_user_words_still_shows_module(self):
+        self.map_shared_code()
+        _, output = self.run_tool('find', 'absen pulang gagal di app/FilterBersama.php')
+        self.assertIn('docs/ai/ARSITEKTUR.md', output)
+        self.assertIn('Modul utama: docs/ai/modules/PRESENSI.md', output)
+
+    def test_find_unmapped_file_says_so(self):
+        self.map_project()
+        self.write('app/Baru.php', '<?php // absen')
+        _, output = self.run_tool('find', 'app/Baru.php')
+        self.assertIn('belum dipetakan', output)
+        self.assertNotIn('Modul utama', output)
+
+    def test_find_words_with_slash_are_not_a_path(self):
+        self.map_project()
+        _, output = self.run_tool('find', 'absen masuk/pulang')
+        self.assertIn('Modul utama: docs/ai/modules/PRESENSI.md', output)
+
     def test_find_without_match_tells_agent_to_search_source(self):
         self.map_project()
         code, output = self.run_tool('find', 'zzzz')

@@ -180,6 +180,16 @@ class Project:
                     found.setdefault(page.path, []).append(reason)
         return [(self.modules[path], list(dict.fromkeys(filter(None, reasons)))) for path, reasons in sorted(found.items())]
 
+    def print_shared(self, path, owners):
+        """File bersama atau belum dipetakan: halamannya dan modul yang menyebut path atau nama class-nya."""
+        name = path.rsplit('/', 1)[-1].split('.')[0]
+        mention = re.escape(path) + (rf'|\b{re.escape(name)}\b' if re.search(r'[a-z][A-Z]', name) else '')
+        pages = ', '.join(f'docs/ai/{page.name}' for page in owners)
+        modules = [f'docs/ai/{page.name}' for page in self.modules.values() if re.search(mention, page.text)]
+        print(f'{path}: bukan milik satu modul, ' + (f'dipetakan di {pages}' if pages else 'belum dipetakan'))
+        if modules:
+            print('Modul yang menyebutnya: ' + ', '.join(modules))
+
     def print_related(self, mains, title):
         related = self.connected(mains)
         if related:
@@ -227,9 +237,19 @@ def command_init(root):
 def command_find(project, query):
     text = ' '.join(query)
     paths = [part[2:] if part.startswith('./') else part for part in text.split() if '/' in part]
-    mains = [page for page in project.modules.values()
-             if any(matches(pattern, path) for path in paths for pattern in page.coverage)]
+    owners = {path: project.owners(path) for path in paths}
+    mains = [page for page in project.modules.values() if any(page in pages for pages in owners.values())]
+    # File yang tidak dimiliki modul: tunjukkan halamannya, jangan menebak modul dari nama filenya.
+    shared = [path for path in paths if not any(page.is_module for page in owners[path])
+              and (owners[path] or (project.root / path).is_file())]
+    for path in shared:
+        project.print_shared(path, owners[path])
     others = []
+    if shared and not mains:
+        text = ' '.join(part for part in text.split() if part.removeprefix('./') not in shared)
+        if not words(text):
+            print('\nFile ini bisa dipakai banyak modul: cari pemakainya di seluruh source.')
+            return 0
     if not mains:
         wanted = words(text)
         ranked = sorted(((page.score(wanted), page) for page in project.modules.values()),
