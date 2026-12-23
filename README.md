@@ -4,26 +4,58 @@ Skill yang membuat AI agent mengenali modul project, memeriksa modul lain yang t
 
 AI sering hanya memperbaiki file yang disebut di prompt, lalu laporan, ekspor, atau role lain ikut rusak. Petakode menyimpan peta modul di repository Anda dan memasang aturan supaya AI membuka peta itu sebelum dan sesudah mengubah kode.
 
-## Pasang
+## Tata cara
 
-Butuh Node.js 22.20+ untuk pemasangan, serta Python 3.9+ dan git untuk alatnya. Dari folder project:
+Butuh Node.js 22.20+ untuk pemasangan, serta Python 3.9+ dan git untuk alatnya. Langkah 1 dan 2 cukup sekali per project.
+
+### 1. Pasang
+
+Buka terminal di folder project, lalu jalankan:
 
 ```sh
-npx skills add nazara20/petakode
+npx skills add nazara20/petakode -a claude-code -a codex -y
 ```
 
-Lalu minta AI Anda:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/1-pasang-gelap.png">
+  <img src="docs/gambar/1-pasang-terang.png" width="680" alt="Terminal setelah pemasangan: Installation complete, Installed 1 skill, petakode terpasang untuk Codex dan Claude Code">
+</picture>
+
+Antigravity, OpenCode, dan GitHub Copilot memakai folder yang sama dengan Codex (`.agents/skills`), jadi tidak perlu ditambahkan.
+
+Tanpa `-a` dan `-y`, pemasang akan bertanya dulu. Di daftar agent, **Claude Code belum tercentang**: tekan Spasi di barisnya sebelum Enter.
+
+### 2. Petakan project
+
+Buka chat baru di AI Anda, lalu tulis:
 
 > Petakan project ini dengan petakode.
 
-## Bukti sudah terpasang
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/2-petakan-gelap.png">
+  <img src="docs/gambar/2-petakan-terang.png" width="680" alt="Chat: pengguna meminta project dipetakan, AI menjawab Petakode aktif dengan 4 modul, 1 alur, 7 hubungan antarmodul, 8 file terpetakan, 0 terlewat">
+</picture>
+
+Pemasangan berhasil jika ada baris `Petakode aktif` dan `0 terlewat`. Anda bisa memeriksanya sendiri kapan saja:
 
 ```sh
-npx skills list
 python3 docs/ai/petakode.py check
 ```
 
-Perintah kedua menampilkan jumlah modul, alur, hubungan antarmodul, dan file yang terpetakan atau terlewat.
+Commit hasilnya supaya peta ikut tersedia di komputer lain.
+
+### 3. Minta perubahan seperti biasa
+
+Tidak perlu menyebut Petakode lagi. Di contoh ini permintaannya hanya soal pesanan, dan AI ikut membetulkan laporan dan pembayaran:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/3-minta-perubahan-gelap.png">
+  <img src="docs/gambar/3-minta-perubahan-terang.png" width="680" alt="Chat: pengguna meminta status dibatalkan di pesanan, AI mengubah Pesanan, Laporan, dan Pembayaran, lalu menyebut modul lain yang diuji dan yang hanya dibaca">
+</picture>
+
+Jika laporan AI tidak menyebut modul lain, tanyakan: "Modul lain sudah dicek?"
+
+Teks di gambar diambil dari percobaan sungguhan memakai Claude Sonnet pada project contoh berisi 8 file. Tanda "…" berarti sebagian teks dipotong. Ini satu contoh; angka perbandingannya ada di [Hasil uji](#hasil-uji).
 
 ## Yang dibuat di project
 
