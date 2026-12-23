@@ -1,105 +1,115 @@
-# Petakode
+# Featwise
 
-Skill yang membuat AI agent mengenali modul project, memeriksa modul lain yang terhubung, dan mencatat perubahan.
+**English** | [Bahasa Indonesia](README.id.md)
 
-AI sering hanya memperbaiki file yang disebut di prompt, lalu laporan, ekspor, atau role lain ikut rusak. Petakode menyimpan peta modul di repository Anda dan memasang aturan supaya AI membuka peta itu sebelum dan sesudah mengubah kode.
+A skill that helps AI coding agents find the right module, check the modules connected to it, and record what changed.
 
-## Tata cara
+AI agents often fix only the file named in the prompt, and then a report, an export, or another role breaks. Featwise keeps a module map in your repository and installs rules that make the agent open that map before and after it changes code.
 
-Butuh Node.js 22.20+ untuk pemasangan, serta Python 3.9+ dan git untuk alatnya. Langkah 1 dan 2 cukup sekali per project.
+## How to use it
 
-### 1. Pasang
+You need Node.js 22.20+ to install it, and Python 3.9+ and git to run its tool. Steps 1 and 2 are done once per project.
 
-Buka terminal di folder project, lalu jalankan:
+### 1. Install
+
+Open a terminal in your project folder and run:
 
 ```sh
-npx skills add nazara20/petakode -a claude-code -a codex -y
+npx skills add nazara20/featwise -a claude-code -a codex -y
 ```
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/1-pasang-gelap.png">
-  <img src="docs/gambar/1-pasang-terang.png" width="680" alt="Terminal setelah pemasangan: Installation complete, Installed 1 skill, petakode terpasang untuk Codex dan Claude Code">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/1-install-dark.png">
+  <img src="docs/images/1-install-light.png" width="680" alt="Terminal after installing: Installation complete, Installed 1 skill, featwise available to Codex and Claude Code">
 </picture>
 
-Antigravity, OpenCode, dan GitHub Copilot memakai folder yang sama dengan Codex (`.agents/skills`), jadi tidak perlu ditambahkan.
+Antigravity, OpenCode, and GitHub Copilot use the same folder as Codex (`.agents/skills`), so you do not need to add them.
 
-Tanpa `-a` dan `-y`, pemasang akan bertanya dulu. Di daftar agent, **Claude Code belum tercentang**: tekan Spasi di barisnya sebelum Enter.
+Without `-a` and `-y`, the installer asks questions first. In its agent list, **Claude Code is not selected**: press Space on its row before Enter.
 
-### 2. Petakan project
+### 2. Map the project
 
-Buka chat baru di AI Anda, lalu tulis:
+Start a new chat with your AI agent and write:
 
-> Petakan project ini dengan petakode.
+> Map this project with featwise.
+
+If the agent asks for permission to run `featwise.py`, allow it. Without that, the rules are not installed.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/2-petakan-gelap.png">
-  <img src="docs/gambar/2-petakan-terang.png" width="680" alt="Chat: pengguna meminta project dipetakan, AI menjawab Petakode aktif dengan 4 modul, 1 alur, 7 hubungan antarmodul, 8 file terpetakan, 0 terlewat">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/2-map-dark.png">
+  <img src="docs/images/2-map-light.png" width="680" alt="Chat: the user asks to map the project, and the agent reports Featwise active with 4 modules, 0 flows, 5 module connections, 8 source files mapped, 0 missed">
 </picture>
 
-Pemasangan berhasil jika ada baris `Petakode aktif` dan `0 terlewat`. Anda bisa memeriksanya sendiri kapan saja:
+It worked if you see `Featwise active` and `0 missed`. You can check it yourself at any time:
 
 ```sh
-python3 docs/ai/petakode.py check
+python3 docs/ai/featwise.py check
 ```
 
-Commit hasilnya supaya peta ikut tersedia di komputer lain.
+Commit the result so the map is available on other computers.
 
-### 3. Minta perubahan seperti biasa
+### 3. Ask for changes as usual
 
-Tidak perlu menyebut Petakode lagi. Di contoh ini permintaannya hanya soal pesanan, dan AI ikut membetulkan laporan dan pembayaran:
+You do not need to mention Featwise again. In this example the request is only about orders, and the agent also fixes payments and reports:
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/gambar/3-minta-perubahan-gelap.png">
-  <img src="docs/gambar/3-minta-perubahan-terang.png" width="680" alt="Chat: pengguna meminta status dibatalkan di pesanan, AI mengubah Pesanan, Laporan, dan Pembayaran, lalu menyebut modul lain yang diuji dan yang hanya dibaca">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/3-change-dark.png">
+  <img src="docs/images/3-change-light.png" width="680" alt="Chat: the user asks for a cancelled status on orders, and the agent changes Orders, Payments, and Reports, then updates the docs and tests">
 </picture>
 
-Jika laporan AI tidak menyebut modul lain, tanyakan: "Modul lain sudah dicek?"
+If the agent's report does not mention other modules, ask: "Did you check the other modules?"
 
-Teks di gambar diambil dari percobaan sungguhan memakai Claude Sonnet pada project contoh berisi 8 file. Tanda "…" berarti sebagian teks dipotong. Ini satu contoh; angka perbandingannya ada di [Hasil uji](#hasil-uji).
+The text in the images comes from real runs with Claude Sonnet on an 8-file example project. "…" marks where text was cut. This is one example; the comparison is in [Test results](#test-results).
 
-## Yang dibuat di project
+## What it adds to your project
 
-| File | Isi |
+| File | Contents |
 |---|---|
-| `docs/ai/README.md` | Indeks modul dan istilah yang dipakai pengguna |
-| `docs/ai/modules/` | Aturan bisnis, lokasi kode, dan modul yang terhubung |
-| `docs/ai/flows/` | Alur yang melewati beberapa modul |
-| `docs/ai/log/` | Catatan perubahan per bulan |
-| `docs/ai/petakode.py` | Alat pencari dan pemeriksa, tanpa dependency |
-| `AGENTS.md` | Blok aturan Petakode; aturan Anda yang lain tidak diubah |
+| `docs/ai/README.md` | Index of modules and the words users say |
+| `docs/ai/modules/` | Business rules, code locations, and connected modules |
+| `docs/ai/flows/` | Flows that cross several modules |
+| `docs/ai/log/` | Change log, one file per month |
+| `docs/ai/featwise.py` | Search and check tool, no dependencies |
+| `AGENTS.md` | The Featwise rules block; your other rules stay as they are |
 
-## Perintah
+The map is written in the language your project already uses.
 
-| Perintah | Guna |
+## Commands
+
+| Command | Purpose |
 |---|---|
-| `find "absen pulang tidak bisa"` | Modul yang cocok dan modul yang bisa ikut terdampak |
-| `affected` | Modul yang file-nya berubah dan modul lain yang perlu diperiksa |
-| `check` | Tautan rusak, file yang belum terpetakan, dan hubungan tanpa alasan |
+| `find "cannot clock out"` | The matching module and the modules it could affect |
+| `affected` | Modules whose files changed and other modules to check |
+| `check` | Broken links, unmapped files, and connections without a reason |
 
-Awali dengan `python3 docs/ai/petakode.py`. AI menjalankannya sendiri karena diatur di `AGENTS.md`.
+Prefix them with `python3 docs/ai/featwise.py`. The rules in `AGENTS.md` tell the agent to run them.
 
-## AI yang didukung
+## Supported agents
 
-Codex, OpenCode, GitHub Copilot, dan Antigravity membaca `AGENTS.md`. Claude Code membacanya langsung bila tidak ada `CLAUDE.md`; jika ada, isi `CLAUDE.md` dengan baris `@AGENTS.md`.
+Codex, OpenCode, GitHub Copilot, and Antigravity read `AGENTS.md`. Claude Code reads it directly when there is no `CLAUDE.md`; if there is one, add the line `@AGENTS.md` to it.
 
-## Hasil uji
+## Test results
 
-Diuji 23 Desember 2026 dengan Claude Sonnet pada dua aplikasi Laravel (presensi dan invoice). Tiap percobaan adalah chat baru yang mengerjakan satu fitur, 7 kali per kondisi. Agent tidak bisa menjalankan tes; tes dijalankan sesudahnya.
+Tested on 23 December 2026 with Claude Sonnet on two Laravel applications (attendance and invoicing). Each run was a new chat that built one feature, 7 runs per condition. The agent could not run tests; they were run afterwards.
 
-| | Tanpa Petakode | Dengan Petakode |
+| | Without | With |
 |---|---|---|
-| Halaman modul dan log diperbarui tanpa diminta | 0 dari 7 | 7 dari 7 |
-| Laporan menyebut modul lain yang diperiksa | 0 dari 7 | 6 dari 7 |
-| Semua tes terkait lolos | 6 dari 7 | 5 dari 7 |
-| Rata-rata biaya | $0,52 | $0,54 |
-| Rata-rata panggilan alat | 39 | 47 |
+| Module pages and log updated without being asked | 0 of 7 | 7 of 7 |
+| Report names other modules that were checked | 0 of 7 | 6 of 7 |
+| All related tests pass | 6 of 7 | 5 of 7 |
+| Average cost | $0.52 | $0.54 |
+| Average tool calls | 39 | 47 |
 
-Kondisi tanpa Petakode memang tidak punya peta untuk diperbarui, jadi baris pertama menunjukkan bahwa aturannya dipatuhi, bukan perbandingan kemampuan. Empat dari tujuh percobaan Petakode memakai aturan sebelum revisi terakhir.
+These runs used the Indonesian version, when the skill was still called Petakode, and four of the seven used rules from before the last revision. The English version has only been tried on the example project above. The runs without the skill had no map to update, so the first row shows that the rules are followed, not a difference in ability.
 
-Yang terbukti: perubahan selalu tercatat dan pemeriksaan modul lain hampir selalu dilaporkan. Yang **tidak** terbukti: hemat token atau kode yang lebih benar. Sampelnya kecil, dan AI selain Claude Code belum diuji menjalankan tugas.
+What this shows: changes were always recorded, and checks of other modules were almost always reported. What it does **not** show: token savings or more correct code. The sample is small, and agents other than Claude Code have not been tested on tasks.
 
-## Pengembangan
+## Development
 
 ```sh
 tests/run.sh
 ```
+
+## License
+
+[MIT](LICENSE)
