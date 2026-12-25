@@ -6,6 +6,10 @@ Skill yang membantu AI agent menemukan modul yang tepat, memeriksa modul lain ya
 
 AI sering hanya memperbaiki file yang disebut di prompt, lalu laporan, ekspor, atau role lain ikut rusak. Featwise menyimpan peta modul di repository Anda dan memasang aturan supaya AI membuka peta itu sebelum dan sesudah mengubah kode.
 
+<a href="docs/videos/featwise-id.mp4"><img src="docs/images/video-id.png" width="680" alt="Putar video Featwise: peta modul project untuk AI Anda"></a>
+
+Lihat cara kerjanya (43 detik, bersuara). Animasinya ilustrasi berdasarkan project contoh di bawah.
+
 ## Tata cara
 
 Butuh Node.js 22.20+ untuk pemasangan, serta Python 3.9+ dan git untuk alatnya. Langkah 1 dan 2 cukup sekali per project.
@@ -112,4 +116,4 @@ tests/run.sh
 
 ## Lisensi
 
-[MIT](LICENSE)
+[MIT](LICENSE), kecuali video di `docs/videos`: suaranya dibuat dengan [ElevenLabs](https://elevenlabs.io) dan hanya untuk pemakaian nonkomersial.

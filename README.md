@@ -6,6 +6,10 @@ A skill that helps AI coding agents find the right module, check the modules con
 
 AI agents often fix only the file named in the prompt, and then a report, an export, or another role breaks. Featwise keeps a module map in your repository and installs rules that make the agent open that map before and after it changes code.
 
+<a href="docs/videos/featwise-en.mp4"><img src="docs/images/video-en.png" width="680" alt="Play the Featwise video: a module map of your project for AI agents"></a>
+
+Watch how it works (42 seconds, with sound). The animation is an illustration based on the example project below.
+
 ## How to use it
 
 You need Node.js 22.20+ to install it, and Python 3.9+ and git to run its tool. Steps 1 and 2 are done once per project.
@@ -112,4 +116,4 @@ tests/run.sh
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except the videos in `docs/videos`: their voice was made with [ElevenLabs](https://elevenlabs.io) and is for non-commercial use only.
