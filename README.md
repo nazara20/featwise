@@ -6,7 +6,7 @@ A skill that helps AI coding agents find the right module, check the modules con
 
 AI agents often fix only the file named in the prompt, and then a report, an export, or another role breaks. Featwise keeps a module map in your repository and installs rules that make the agent open that map before and after it changes code.
 
-<a href="docs/videos/featwise-en.mp4"><img src="docs/images/video-en.png" width="680" alt="Play the Featwise video: a module map of your project for AI agents"></a>
+<a href="https://cdn.jsdelivr.net/gh/nazara20/featwise@main/docs/videos/featwise-en.mp4"><img src="docs/images/video-en.png" width="680" alt="Play the Featwise video: a module map of your project for AI agents"></a>
 
 Watch how it works (42 seconds, with sound). The animation is an illustration based on the example project below.
 
